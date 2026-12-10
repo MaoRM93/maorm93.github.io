@@ -4,8 +4,9 @@
   var url = "https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/easybike-ad.js";
   var finished = false;
   function finish(value) { if (!finished) { finished = true; $done(value || {}); } }
-  var req = Object.assign({}, $request);
-  var res = typeof $response === "object" && $response ? Object.assign({}, $response, {statusCode: $response.status}) : undefined;
+  var req = {url:$request.url, method:$request.method, headers:$request.headers, body:$request.body};
+  var res = typeof $response === "object" && $response ? {body:$response.body, headers:$response.headers, statusCode:Number($response.statusCode || $response.status || 0)} : undefined;
+  console.log("[HelloBike v2] started; requestBody="+(typeof req.body==="string")+"; responseBody="+(!!res && typeof res.body==="string")+"; status="+(res?res.statusCode:"request"));
   var prefs = {
     valueForKey: function(k) { return $persistentStore.read("HBE.Loon."+k); },
     setValueForKey: function(v,k) { return $persistentStore.write(v,"HBE.Loon."+k); },
@@ -19,23 +20,25 @@
       if (!m || Number(m[1]) !== 200) return finish({});
       return finish({response:{status:Number(m[1]),headers:v.headers||{},body:v.body||""}});
     }
+    console.log("[HelloBike v2] modified="+(typeof v.body==="string"));
     if (res && typeof v.body === "string") return finish({body:v.body});
     return finish({});
   }
   function run(source) {
     try {
       if (typeof source !== "string" || source.length > 500000 || source.indexOf("hbeCleanResponse") < 0) return finish({});
-      new Function("$request","$response","$prefs","$notify","$done",source)(req,res,prefs,notify,complete);
+      new Function("$request","$response","$prefs","$notify","$done",source.replace(/catch\s*\((hbe\w+)\)\s*\{/g, function(m,n){return m+" console.log(\"[HelloBike v2] upstream exception: "+n+"\");";}))(req,res,prefs,notify,complete);
       if (!finished) finish({});
-    } catch(e) { finish({}); }
+    } catch(e) { console.log("[HelloBike v2] execution error: "+(e.name||"Error")); finish({}); }
   }
   try {
-    var cacheKey = "HBE.Loon.upstream.v1";
+    var cacheKey = "HBE.Loon.upstream.v2";
     var cached = JSON.parse($persistentStore.read(cacheKey) || "null");
     if (cached && Date.now()-cached.time < 86400000 && typeof cached.source === "string") return run(cached.source);
   } catch(e) {}
   $httpClient.get(url,function(err,resp,body) {
-    if (err || !resp || Number(resp.status) !== 200 || typeof body !== "string" || body.length > 500000 || body.indexOf("hbeCleanResponse") < 0) return finish({});
+    if (err || !resp || Number(resp.status || resp.statusCode) !== 200 || typeof body !== "string" || body.length > 500000 || body.indexOf("hbeCleanResponse") < 0) { console.log("[HelloBike v2] upstream download failed"); return finish({}); }
+    console.log("[HelloBike v2] upstream loaded");
     try { $persistentStore.write(JSON.stringify({time:Date.now(),source:body}),"HBE.Loon.upstream.v1"); } catch(e) {}
     run(body);
   });
