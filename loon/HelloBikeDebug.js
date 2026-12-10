@@ -1,6 +1,4 @@
 var log=$persistentStore.read("HBE.Loon.debug")||"No HelloBike diagnostics yet";
-try {
-  if(typeof $clipboard !== "undefined" && typeof $clipboard.set === "function") { $clipboard.set(log); $notification.post("HelloBike Debug","Copied", ""); }
-  else { console.log(log); $notification.post("HelloBike Debug","Clipboard unavailable","Open script log to copy diagnostics"); }
-} catch(e) { console.log(log); }
-$done();
+var safe=log.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+var html='<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>HelloBike Debug</title><style>body{font:16px system-ui;padding:20px}textarea{width:100%;height:65vh;box-sizing:border-box}button{padding:12px;margin-bottom:12px}</style><h2>HelloBike Debug</h2><button onclick="var t=document.querySelector(\'textarea\');t.select();try{document.execCommand(\'copy\')}catch(e){}">复制全部</button><textarea readonly>'+safe+'</textarea></html>';
+$done({response:{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"},body:html}});
