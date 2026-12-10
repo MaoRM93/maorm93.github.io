@@ -1,4 +1,4 @@
-#!name=哈啰净化 (Loon v3 Debug)
+#!name=哈啰净化 (Loon v4 Debug)
 #!desc=个人使用兼容版；原作者 ZenMoFiShi；首次运行下载原版脚本，失败时放行。
 #!author=ZenMoFiShi, Loon adapter
 #!system=ios
@@ -10,12 +10,12 @@
 ^https?:\/\/(?:mi|v2mi)\.gdt\.qq\.com\/(?:gdt_mview\.fcg|server_bidding2)(?:\?|$) reject-200
 
 [Script]
-http-request ^https:\/\/resource\.51downapp\.cn\/f414fbc17c411b4e986ba8891c738a49\.json\?(?:[^#]*&)?md5=e5230c919f7e3f3af3256161fbfaa0e2&(?:[^#]*&)?hbe_qx_ui=1\.3$ script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=3, requires-body=true, timeout=20, tag=HelloBike-1
-http-response ^https:\/\/api\.hellobike\.com(?::443)?\/secretkey(?:\?|$) script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=3, requires-body=true, timeout=20, tag=HelloBike-2
-http-response ^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$) script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=3, requires-body=true, timeout=20, tag=HelloBike-3
-http-response ^https:\/\/taxiapi\.hellobike\.com(?::443)?\/api(?:\?|$) script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=3, requires-body=true, timeout=20, tag=HelloBike-4
+http-request ^https:\/\/resource\.51downapp\.cn\/f414fbc17c411b4e986ba8891c738a49\.json\?(?:[^#]*&)?md5=e5230c919f7e3f3af3256161fbfaa0e2&(?:[^#]*&)?hbe_qx_ui=1\.3$ script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=4, requires-body=true, timeout=20, tag=HelloBike-1
+http-response ^https:\/\/api\.hellobike\.com(?::443)?\/secretkey(?:\?|$) script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=4, requires-body=true, timeout=20, tag=HelloBike-2
+http-response ^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$) script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=4, requires-body=true, timeout=20, tag=HelloBike-3
+http-response ^https:\/\/taxiapi\.hellobike\.com(?::443)?\/api(?:\?|$) script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=4, requires-body=true, timeout=20, tag=HelloBike-4
 
-generic script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBikeDebug.js, tag=HelloBike-Debug
+http-request ^http:\/\/hellobike-debug\.invalid\/logs(?:\?|$) script-path=https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBikeDebug.js?v=4, timeout=5, tag=HelloBike-Debug
 
 [MitM]
 hostname = api.hellobike.com, taxiapi.hellobike.com, marketingapi.hellobike.com, entertainment.hellobike.com, api-htp.beizi.biz, adservice.sigmob.cn, tm.sigmob.cn, mi.gdt.qq.com, v2mi.gdt.qq.com, resource.51downapp.cn
