@@ -1,5 +1,5 @@
-#!name=哈啰净化 (Loon v6 Native)
-#!desc=原生规则优先；深度净化实验性；本地诊断。
+#!name=哈啰净化 (Loon v7 Debug)
+#!desc=极简净化目标：保留出行业务，清理营销信息流；本地诊断支持清空。
 #!author=ZenMoFiShi, Loon adapter
 #!loon_version=3.5.1(998)
 
@@ -24,7 +24,7 @@ response if ${url} ~= /^https:\/\/api\.hellobike\.com(?::443)?\/secretkey(?:\?|$
 request if ${url} ~= /^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)/i then script("https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=6") with tag="HelloBike-Request", requires_body=true
 response if ${url} ~= /^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)/i then script("https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=6") with tag="HelloBike-3", requires_body=true
 response if ${url} ~= /^https:\/\/taxiapi\.hellobike\.com(?::443)?\/api(?:\?|$)/i then script("https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBike.js?v=6") with tag="HelloBike-4", requires_body=true
-request if ${url} ~= /^http:\/\/hellobike-debug\.invalid\/logs(?:\?|$)/i then script("https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBikeDebug.js?v=6") with tag="HelloBike-Debug", requires_body=true
+request if ${url} ~= /^http:\/\/hellobike-debug\.invalid\/logs(?:\?|$)/i then script("https://raw.githubusercontent.com/MaoRM93/maorm93.github.io/main/loon/HelloBikeDebug.js?v=7") with tag="HelloBike-Debug", requires_body=true
 
 [MitM]
 hostname = api.hellobike.com, taxiapi.hellobike.com, marketingapi.hellobike.com, entertainment.hellobike.com, api-htp.beizi.biz, adservice.sigmob.cn, tm.sigmob.cn, mi.gdt.qq.com, v2mi.gdt.qq.com, resource.51downapp.cn
